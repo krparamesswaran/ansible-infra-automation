@@ -1,0 +1,29 @@
+---
+- name: Create app directory
+  file:
+    path: /tmp/webapp
+    state: directory
+    mode: '0755'
+
+- name: Deploy web app template
+  template:
+    src: index.html.j2
+    dest: /tmp/webapp/index.html
+    mode: '0644'
+
+- name: Pull nginx Docker image
+  community.docker.docker_image:
+    name: nginx
+    source: pull
+
+- name: Run nginx container
+  community.docker.docker_container:
+    name: webapp
+    image: nginx
+    state: started
+    restart_policy: always
+    ports:
+      - "8080:80"
+    volumes:
+      - /tmp/webapp:/usr/share/nginx/html:ro
+  notify: Container started

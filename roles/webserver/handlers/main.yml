@@ -1,0 +1,4 @@
+---
+- name: Container started
+  debug:
+    msg: "Webapp container is running on port 8080"

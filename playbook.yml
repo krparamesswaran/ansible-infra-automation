@@ -1,0 +1,8 @@
+---
+- name: Provision local infrastructure
+  hosts: local
+  become: yes
+
+  roles:
+    - docker
+    - webserver
